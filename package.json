@@ -1,0 +1,26 @@
+{
+  "name": "blade-sentinel",
+  "private": true,
+  "version": "0.1.0",
+  "description": "LYUN local simulation control center",
+  "author": "LYUN",
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --strictPort",
+    "dist:installer": "npm.cmd run build && node scripts/build-installer.cjs"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "overrides": {
+    "semver": "^7.8.6"
+  },
+  "devDependencies": {
+    "electron": "^36.2.1",
+    "electron-builder": "^26.0.12",
+    "vite": "^6.1.0"
+  }
+}

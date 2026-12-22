@@ -1,0 +1,6 @@
+node_modules/
+dist/
+release/
+.electron-builder.generated.json
+.manus-webdev/
+*.log
