@@ -13,7 +13,7 @@ $env:LYUN_GITHUB_REPO = "lyun"
 npm.cmd run dist:installer
 ```
 
-O resultado fica em `release/`, normalmente com o nome `LYUN-Setup-0.2.0.exe`.
+O resultado fica em `release/`, normalmente com o nome `LYUN-Setup-2.0.0.exe`.
 
 ## Ativação offline
 
