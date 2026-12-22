@@ -13,7 +13,13 @@ $env:LYUN_GITHUB_REPO = "lyun"
 npm.cmd run dist:installer
 ```
 
-O resultado fica em `release/`, normalmente com o nome `LYUN Setup 0.1.0.exe`.
+O resultado fica em `release/`, normalmente com o nome `LYUN-Setup-0.2.0.exe`.
+
+## Ativação offline
+
+Na primeira abertura, o instalador mostra o ID SHA-256 da máquina. Envie esse ID ao operador da autoridade de licenças e cole a licença Ed25519 recebida na tela de ativação. A licença é validada localmente e armazenada com a proteção nativa do Windows; não há login nem envio de dados.
+
+O gerador e a chave privada ficam na pasta privada `C:\Users\Occds Santos\Documents\LYUN License Authority`, fora deste repositório e do instalador. Somente `desktop/license-public-key.pem` é distribuído com o app.
 
 ## Atualização automática
 

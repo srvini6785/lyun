@@ -22,6 +22,15 @@ Construir um painel web demonstrativo com estética de overlay futurista, inspir
 - O app não automatiza jogos, não implementa auto-parry real, auto-farm real, ESP real ou tracers sobre uma janela externa.
 - Todos os números, eventos e estados exibidos são locais e simulados para fins de demonstração de interface.
 
+## Licenciamento offline
+
+- Na primeira abertura, o app exibe somente um ID de máquina derivado por SHA-256 de identificadores estáveis; os valores originais nunca são exibidos nem enviados.
+- Licenças usam payload assinado com Ed25519 e validam produto, versão, ID da máquina, emissão e validade opcional a cada inicialização e antes das funções principais.
+- O app contém somente a chave pública. A chave privada e o gerador ficam fora do repositório e do instalador, com a chave privada protegida por scrypt + AES-256-GCM e registro local de emissões.
+- A licença aceita é armazenada com `safeStorage` do Electron, usando a proteção nativa do Windows (DPAPI), sem registrar a licença completa em logs.
+- Alterações na licença, licença de outra máquina, expiração, relógio atrasado, formato inválido ou arquivo removido bloqueiam o painel até nova ativação.
+- A tela de ativação mantém o estilo visual do app e oferece cópia do ID, colagem da licença, estados de carregamento, sucesso e falha.
+
 ## Critérios de aceite
 
 - A interface deve iniciar sem configuração adicional além do comando de desenvolvimento.
