@@ -1,4 +1,4 @@
-# Instalador Windows do LYUN / Blade Sentinel
+# Instalador Windows do LYUN
 
 O instalador é gerado com Electron Builder no formato NSIS. O executável final inclui o Chromium, o runtime Node/Electron e a versão compilada do painel; a máquina destino não precisa instalar Node, npm ou Vite.
 
@@ -13,7 +13,7 @@ $env:LYUN_GITHUB_REPO = "lyun"
 npm.cmd run dist:installer
 ```
 
-O resultado fica em `release/`, normalmente com o nome `LYUN-Setup-2.0.0.exe`.
+O resultado fica em `release/`, normalmente com o nome `LYUN-Setup-2.0.1.exe`.
 
 ## Ativação offline
 
