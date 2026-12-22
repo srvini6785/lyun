@@ -1,7 +1,7 @@
 {
-  "name": "blade-sentinel",
+  "name": "lyun",
   "private": true,
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "LYUN local simulation control center",
   "author": "LYUN",
   "type": "module",

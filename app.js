@@ -48,28 +48,31 @@ function renderActivation(result) {
   appRoot.replaceChildren();
   activationRoot.hidden = false;
   const [title, message] = licenseMessages[result.status] || licenseMessages.invalid_format;
-  activationRoot.innerHTML = `<section class="activation-screen" aria-labelledby="activation-title"><div class="activation-card"><div class="activation-brand"><div class="brand-mark"><img src="./logo.png" alt="" /></div><div><p class="eyebrow">SENTINEL SYSTEMS <span class="dot"></span></p><h1>LYUN <span>ACTIVATION</span></h1></div></div><div class="activation-orb" aria-hidden="true"><span></span></div><p class="section-kicker"><span class="kicker-line"></span>LICENSE GATE</p><h2 id="activation-title">${title}</h2><p class="activation-copy">${message} The app verifies the signature, product, version, machine and validity locally. No license data is uploaded.</p><label class="field-label" for="machine-id">MACHINE ID</label><div class="machine-row"><input id="machine-id" class="machine-id" value="${result.machineId || 'Unavailable'}" readonly /><button class="outline-button" data-action="copy-machine">COPY</button></div><label class="field-label" for="license-input">LICENSE KEY</label><textarea id="license-input" class="license-input" rows="4" maxlength="16384" placeholder="Paste your LYUN-LICENSE-V1 key here"></textarea><button class="primary-button" data-action="activate-license"><span class="button-label">ACTIVATE LICENSE</span><span class="button-spinner" aria-hidden="true"></span></button><p class="activation-footnote"><span class="status-dot"></span> OFFLINE SIGNATURE VERIFICATION · ED25519</p><p class="activation-error" data-activation-error aria-live="polite"></p></div></section>`;
+  const machineId = result.machineId || 'Unavailable';
+  activationRoot.innerHTML = `<section class="activation-screen" aria-labelledby="activation-title"><div class="activation-card"><div class="activation-brand"><div class="brand-mark"><img src="./logo.png" alt="" /></div><div><p class="eyebrow">LYUN <span class="dot"></span> OFFLINE AUTHORITY</p><h1>LYUN <span>ACTIVATION</span></h1></div></div><div class="activation-orb" aria-hidden="true"><span></span></div><p class="section-kicker"><span class="kicker-line"></span>LICENSE GATE</p><h2 id="activation-title">${title}</h2><p class="activation-copy">${message} The app verifies the signature, product, version, machine and validity locally. No license data is uploaded.</p><label class="field-label" for="machine-id">1. ID desta máquina <small>(envie ao desenvolvedor)</small></label><div class="machine-row"><input id="machine-id" class="machine-id" value="${machineId}" readonly aria-label="ID desta máquina" /><button class="outline-button" data-action="copy-machine">COPY</button></div><label class="field-label" for="license-input">2. Cole aqui a licença recebida</label><textarea id="license-input" class="license-input" rows="4" maxlength="16384" aria-describedby="activation-error" placeholder="Cole aqui a licença LYUN-LICENSE-V1"></textarea><p id="activation-error" class="activation-error" data-activation-error role="alert" aria-live="polite"></p><button class="primary-button" data-action="activate-license"><span class="button-label">ATIVAR LICENÇA</span><span class="button-spinner" aria-hidden="true"></span></button><p class="activation-footnote"><span class="status-dot"></span> VERIFICAÇÃO OFFLINE · ED25519</p></div></section>`;
   bindActivationEvents();
 }
 
 function bindActivationEvents() {
+  const input = document.querySelector('#license-input');
+  const error = document.querySelector('[data-activation-error]');
   document.querySelector('[data-action="copy-machine"]')?.addEventListener('click', async () => {
     const value = document.querySelector('#machine-id').value;
-    const error = document.querySelector('[data-activation-error]');
-    try { await navigator.clipboard.writeText(value); error.textContent = 'Machine ID copied.'; } catch { error.textContent = 'Copy unavailable.'; }
+    try { await navigator.clipboard.writeText(value); error.textContent = 'ID da máquina copiado.'; error.classList.remove('is-error'); } catch { error.textContent = 'Não foi possível copiar o ID.'; error.classList.add('is-error'); }
   });
+  input?.addEventListener('input', () => { if (error) { error.textContent = ''; error.classList.remove('is-error'); } });
   document.querySelector('[data-action="activate-license"]')?.addEventListener('click', async (event) => {
-    const button = event.currentTarget; const input = document.querySelector('#license-input'); const error = document.querySelector('[data-activation-error]');
+    const button = event.currentTarget;
     const text = input.value.trim();
-    if (!text || text.length > 16384) { error.textContent = 'Paste a valid license before activating.'; return; }
-    button.classList.add('loading'); button.disabled = true; error.textContent = '';
+    if (/^[a-f0-9]{64}$/i.test(text)) { error.textContent = 'Isso é o ID da máquina, não a licença.'; error.classList.add('is-error'); return; }
+    if (!text || text.length > 16384) { error.textContent = 'Cole uma licença válida antes de ativar.'; error.classList.add('is-error'); return; }
+    button.classList.add('loading'); button.disabled = true; error.textContent = ''; error.classList.remove('is-error');
     const result = desktop ? await desktop.activateLicense(text) : { ok: true, status: 'active' };
     button.classList.remove('loading'); button.disabled = false;
-    if (!result.ok) { const [title, message] = licenseMessages[result.status] || licenseMessages.invalid_format; error.textContent = `${title}: ${message}`; return; }
+    if (!result.ok) { const [failedTitle, failedMessage] = licenseMessages[result.status] || licenseMessages.invalid_format; error.textContent = `${failedTitle}: ${failedMessage}`; error.classList.add('is-error'); return; }
     unlockApp(result);
   });
 }
-
 function unlockApp() {
   mountAppShell();
   state.locked = false;
