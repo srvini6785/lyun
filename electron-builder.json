@@ -1,38 +1,12 @@
 {
-  "appId": "com.lyun.bladesentinel",
+  "appId": "com.lyun.app",
   "productName": "LYUN",
   "artifactName": "LYUN-Setup-${version}.${ext}",
   "asar": true,
   "compression": "maximum",
-  "directories": {
-    "output": "release",
-    "buildResources": "installer"
-  },
-  "files": [
-    "dist/**/*",
-    "desktop/**/*",
-    "package.json"
-  ],
-  "win": {
-    "target": "nsis",
-    "icon": "installer/logo.png"
-  },
-  "nsis": {
-    "oneClick": false,
-    "allowToChangeInstallationDirectory": true,
-    "perMachine": false,
-    "createDesktopShortcut": true,
-    "createStartMenuShortcut": true,
-    "shortcutName": "LYUN",
-    "deleteAppDataOnUninstall": false,
-    "runAfterFinish": true
-  },
-  "publish": [
-    {
-      "provider": "github",
-      "owner": "srvini6785",
-      "repo": "lyun",
-      "releaseType": "release"
-    }
-  ]
+  "directories": { "output": "release", "buildResources": "installer" },
+  "files": ["dist/**/*", "desktop/**/*", "package.json"],
+  "win": { "target": "nsis", "icon": "installer/logo.png" },
+  "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "perMachine": false, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "LYUN", "deleteAppDataOnUninstall": false, "runAfterFinish": true },
+  "publish": [{ "provider": "github", "owner": "srvini6785", "repo": "lyun", "releaseType": "release" }]
 }
